@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f2ed" />
+  <meta name="description" content="巷口天气 — 精确到路的实时天气" />
+  <title>巷口天气</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="phase-day wx-cloud">
+  <div class="app">
+    <header class="top">
+      <h1>巷口天气</h1>
+      <button class="icon-btn" id="gpsBtn" type="button" title="使用当前位置" aria-label="使用当前位置">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          <circle cx="12" cy="12" r="8.5"/>
+        </svg>
+      </button>
+    </header>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="搜路名、街道、地标…" enterkeyhint="search" />
+      <button type="submit">查找</button>
+      <ul id="suggest" class="suggest" hidden></ul>
+    </form>
+
+    <p class="status" id="status">正在获取位置…</p>
+    <p class="note" id="note" hidden></p>
+    <p class="error" id="error" hidden></p>
+
+    <main id="main" hidden>
+      <section class="hero">
+        <h2 class="street" id="street">—</h2>
+        <p class="locality" id="locality">—</p>
+        <div class="temp-row">
+          <span class="temp" id="temp">--</span>
+          <span class="unit">°</span>
+        </div>
+        <p class="cond" id="cond">—</p>
+        <p class="updated" id="updated">—</p>
+        <ul class="chips" id="chips"></ul>
+      </section>
+
+      <section class="panel nowcast" id="nowcast">
+        <div class="card-head">
+          <h3>未来 120 分钟</h3>
+          <span class="muted" id="nowcastMeta"></span>
+        </div>
+        <p class="lead" id="narrative">—</p>
+        <p class="strip-readout" id="eqReadout">滑动查看每分钟降水</p>
+        <div class="strip" id="eq" role="img" aria-label="未来120分钟降水"></div>
+        <div class="strip-axis">
+          <span>现在</span>
+          <span>+60 分</span>
+          <span>+120 分</span>
+        </div>
+      </section>
+
+      <section class="panel hourly-card">
+        <div class="card-head">
+          <h3>48 小时</h3>
+          <span class="muted" id="chartHint">气温 · 降水</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 640 160" preserveAspectRatio="none" role="img" aria-label="48小时气温与降水"></svg>
+        </div>
+        <div class="hours" id="hours"></div>
+      </section>
+
+      <section class="panel daily-card">
+        <h3>七天预报</h3>
+        <ul class="days" id="days"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>数据来源：<a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>（CC BY 4.0）、中国气象局 CMA GRAPES、
+        <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> 贡献者（Nominatim / Photon）。
+        空气质量：Open-Meteo Air Quality。Open-Meteo 不可用时尝试 MET Norway。分钟降水：Open-Meteo 15 分钟展开为 120 个一分钟点（中国多为小时插值）或 MET Norway 逐小时均摊。纯静态页面，无后端、无 API Key。</p>
+      <p class="muted" id="sourceLine"></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

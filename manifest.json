@@ -1,0 +1,14 @@
+{
+  "name": "巷口天气",
+  "short_name": "巷口天气",
+  "description": "精确到路的实时天气",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ed",
+  "theme_color": "#f4f2ed",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
